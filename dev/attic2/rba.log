@@ -1,0 +1,105 @@
+nohup: ignoring input
+2026-03-01 09:35:27,785 [INFO] Loading archive/rba-dataset.csv (chunked, sample=100%) ...
+2026-03-01 09:35:34,332 [INFO]   ... 2,000,000 rows scanned, 2,000,000 kept so far
+2026-03-01 09:35:40,741 [INFO]   ... 4,000,000 rows scanned, 4,000,000 kept so far
+2026-03-01 09:35:47,068 [INFO]   ... 6,000,000 rows scanned, 6,000,000 kept so far
+2026-03-01 09:35:53,386 [INFO]   ... 8,000,000 rows scanned, 8,000,000 kept so far
+2026-03-01 09:35:59,684 [INFO]   ... 10,000,000 rows scanned, 10,000,000 kept so far
+2026-03-01 09:36:05,917 [INFO]   ... 12,000,000 rows scanned, 12,000,000 kept so far
+2026-03-01 09:36:12,172 [INFO]   ... 14,000,000 rows scanned, 14,000,000 kept so far
+2026-03-01 09:36:18,459 [INFO]   ... 16,000,000 rows scanned, 16,000,000 kept so far
+2026-03-01 09:36:24,708 [INFO]   ... 18,000,000 rows scanned, 18,000,000 kept so far
+2026-03-01 09:36:30,863 [INFO]   ... 20,000,000 rows scanned, 20,000,000 kept so far
+2026-03-01 09:36:36,731 [INFO]   ... 22,000,000 rows scanned, 22,000,000 kept so far
+2026-03-01 09:36:42,564 [INFO]   ... 24,000,000 rows scanned, 24,000,000 kept so far
+2026-03-01 09:36:48,442 [INFO]   ... 26,000,000 rows scanned, 26,000,000 kept so far
+2026-03-01 09:36:54,272 [INFO]   ... 28,000,000 rows scanned, 28,000,000 kept so far
+2026-03-01 09:37:00,485 [INFO]   ... 30,000,000 rows scanned, 30,000,000 kept so far
+2026-03-01 09:37:04,351 [INFO] Concatenating chunks ...
+2026-03-01 09:37:51,859 [INFO]   Final: 31,269,264 rows | 3096977 attacks (9.9042%)
+2026-03-01 09:37:52,541 [INFO] Starting ablation study (cached features + parallel Layer 3)...
+2026-03-01 09:38:50,662 [INFO] Split — train: 21,888,484 | val: 3,126,927 | test: 6,253,853
+2026-03-01 09:38:50,681 [INFO] Attacks — train: 2167884 | val: 309698 | test: 619395
+2026-03-01 09:38:50,682 [INFO]   Building features: decay=True, velocity=False
+2026-03-01 09:38:52,827 [INFO] Fitting BayesianSurprisalEngine on 19,720,600 rows...
+2026-03-01 09:40:21,562 [INFO]   3,333,010 unique users
+2026-03-01 09:40:24,141 [INFO]   Dense feature 'Country': 227 unique values
+2026-03-01 09:40:24,195 [INFO]   Dense feature 'OS Name and Version': 598 unique values
+2026-03-01 09:40:24,249 [WARNING]   'Browser Name and Version' has 4,008 unique values — too high for dense array, moving to set-based treatment
+2026-03-01 09:40:24,319 [INFO]   Dense feature 'Device Type': 5 unique values
+2026-03-01 09:40:24,511 [INFO]     Allocating 'Country' array: 3,333,010 x 228 = 2899 MB
+2026-03-01 09:40:52,680 [INFO]     Allocating 'OS Name and Version' array: 3,333,010 x 599 = 7616 MB
+2026-03-01 09:41:23,889 [INFO]     Allocating 'Device Type' array: 3,333,010 x 6 = 76 MB
+2026-03-01 09:41:51,188 [INFO]   Fitting high-cardinality features: ['ASN', 'Browser Name and Version']
+2026-03-01 09:41:51,323 [INFO]     High-card 'ASN': 11,650 unique values
+2026-03-01 09:41:51,437 [INFO]     High-card 'Browser Name and Version': 4,008 unique values
+2026-03-01 09:41:51,437 [INFO]     Building per-user seen-value sets (vectorised)...
+2026-03-01 09:44:02,271 [INFO]   Fit complete.
+2026-03-01 09:44:03,009 [INFO] Fitting VelocityFeatureEngine on 19,720,600 rows...
+2026-03-01 09:44:03,009 [INFO] VelocityFeatureEngine fitted.
+2026-03-01 09:50:40,457 [INFO]     Done in 709.8s
+2026-03-01 09:50:40,458 [INFO]   Building features: decay=True, velocity=True
+2026-03-01 09:50:42,571 [INFO] Fitting BayesianSurprisalEngine on 19,720,600 rows...
+2026-03-01 09:52:10,223 [INFO]   3,333,010 unique users
+2026-03-01 09:52:12,776 [INFO]   Dense feature 'Country': 227 unique values
+2026-03-01 09:52:12,830 [INFO]   Dense feature 'OS Name and Version': 598 unique values
+2026-03-01 09:52:12,885 [WARNING]   'Browser Name and Version' has 4,008 unique values — too high for dense array, moving to set-based treatment
+2026-03-01 09:52:12,956 [INFO]   Dense feature 'Device Type': 5 unique values
+2026-03-01 09:52:13,144 [INFO]     Allocating 'Country' array: 3,333,010 x 228 = 2899 MB
+2026-03-01 09:52:41,445 [INFO]     Allocating 'OS Name and Version' array: 3,333,010 x 599 = 7616 MB
+2026-03-01 09:53:12,711 [INFO]     Allocating 'Device Type' array: 3,333,010 x 6 = 76 MB
+2026-03-01 09:53:40,046 [INFO]   Fitting high-cardinality features: ['ASN', 'Browser Name and Version']
+2026-03-01 09:53:40,179 [INFO]     High-card 'ASN': 11,650 unique values
+2026-03-01 09:53:40,294 [INFO]     High-card 'Browser Name and Version': 4,008 unique values
+2026-03-01 09:53:40,294 [INFO]     Building per-user seen-value sets (vectorised)...
+2026-03-01 09:55:50,569 [INFO]   Fit complete.
+2026-03-01 09:55:51,313 [INFO] Fitting VelocityFeatureEngine on 19,720,600 rows...
+2026-03-01 09:57:25,653 [INFO] VelocityFeatureEngine fitted.
+2026-03-01 10:01:59,610 [INFO] Computing user velocity features...
+2026-03-01 10:03:39,543 [INFO] Computing network velocity features (IP/ASN, memory-safe)...
+2026-03-01 10:05:46,417 [INFO] Computing impossible travel features...
+2026-03-01 10:09:43,934 [INFO] Computing user velocity features...
+2026-03-01 10:10:07,362 [INFO] Computing network velocity features (IP/ASN, memory-safe)...
+2026-03-01 10:10:29,003 [INFO] Computing impossible travel features...
+2026-03-01 10:12:27,400 [INFO] Computing user velocity features...
+2026-03-01 10:13:08,072 [INFO] Computing network velocity features (IP/ASN, memory-safe)...
+2026-03-01 10:13:49,225 [INFO] Computing impossible travel features...
+2026-03-01 10:15:08,192 [INFO]     Done in 1467.7s
+2026-03-01 10:15:08,192 [INFO]   Building features: decay=False, velocity=False
+2026-03-01 10:15:10,355 [INFO] Fitting BayesianSurprisalEngine on 19,720,600 rows...
+2026-03-01 10:16:37,880 [INFO]   3,333,010 unique users
+2026-03-01 10:16:40,529 [INFO]   Dense feature 'Country': 227 unique values
+2026-03-01 10:16:40,583 [INFO]   Dense feature 'OS Name and Version': 598 unique values
+2026-03-01 10:16:40,637 [WARNING]   'Browser Name and Version' has 4,008 unique values — too high for dense array, moving to set-based treatment
+2026-03-01 10:16:40,707 [INFO]   Dense feature 'Device Type': 5 unique values
+2026-03-01 10:16:40,898 [INFO]     Allocating 'Country' array: 3,333,010 x 228 = 2899 MB
+2026-03-01 10:16:45,242 [INFO]     Allocating 'OS Name and Version' array: 3,333,010 x 599 = 7616 MB
+2026-03-01 10:16:51,458 [INFO]     Allocating 'Device Type' array: 3,333,010 x 6 = 76 MB
+2026-03-01 10:16:55,503 [INFO]   Fitting high-cardinality features: ['ASN', 'Browser Name and Version']
+2026-03-01 10:16:55,637 [INFO]     High-card 'ASN': 11,650 unique values
+2026-03-01 10:16:55,754 [INFO]     High-card 'Browser Name and Version': 4,008 unique values
+2026-03-01 10:16:55,754 [INFO]     Building per-user seen-value sets (vectorised)...
+2026-03-01 10:19:06,066 [INFO]   Fit complete.
+2026-03-01 10:19:06,830 [INFO] Fitting VelocityFeatureEngine on 19,720,600 rows...
+2026-03-01 10:19:06,830 [INFO] VelocityFeatureEngine fitted.
+2026-03-01 10:25:40,057 [INFO]     Done in 631.9s
+2026-03-01 10:25:40,057 [INFO]   Building features: decay=False, velocity=True
+2026-03-01 10:25:42,191 [INFO] Fitting BayesianSurprisalEngine on 19,720,600 rows...
+2026-03-01 10:27:10,297 [INFO]   3,333,010 unique users
+2026-03-01 10:27:12,878 [INFO]   Dense feature 'Country': 227 unique values
+2026-03-01 10:27:12,932 [INFO]   Dense feature 'OS Name and Version': 598 unique values
+2026-03-01 10:27:12,986 [WARNING]   'Browser Name and Version' has 4,008 unique values — too high for dense array, moving to set-based treatment
+2026-03-01 10:27:13,056 [INFO]   Dense feature 'Device Type': 5 unique values
+2026-03-01 10:27:13,244 [INFO]     Allocating 'Country' array: 3,333,010 x 228 = 2899 MB
+2026-03-01 10:27:17,581 [INFO]     Allocating 'OS Name and Version' array: 3,333,010 x 599 = 7616 MB
+2026-03-01 10:27:23,815 [INFO]     Allocating 'Device Type' array: 3,333,010 x 6 = 76 MB
+2026-03-01 10:27:27,803 [INFO]   Fitting high-cardinality features: ['ASN', 'Browser Name and Version']
+2026-03-01 10:27:27,936 [INFO]     High-card 'ASN': 11,650 unique values
+2026-03-01 10:27:28,050 [INFO]     High-card 'Browser Name and Version': 4,008 unique values
+2026-03-01 10:27:28,051 [INFO]     Building per-user seen-value sets (vectorised)...
+2026-03-01 10:29:39,348 [INFO]   Fit complete.
+2026-03-01 10:29:40,109 [INFO] Fitting VelocityFeatureEngine on 19,720,600 rows...
+2026-03-01 10:31:14,508 [INFO] VelocityFeatureEngine fitted.
+2026-03-01 10:35:47,216 [INFO] Computing user velocity features...
+2026-03-01 10:37:27,188 [INFO] Computing network velocity features (IP/ASN, memory-safe)...
+2026-03-01 10:39:33,906 [INFO] Computing impossible travel features...
