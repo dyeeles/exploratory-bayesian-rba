@@ -1,0 +1,14 @@
+model_type,pr_auc,roc_auc,precision,recall,f1,friction_rate,attack_recall,threshold,n_test,n_attacks,mean_uncertainty,uncertainty_attack_vs_legit,frac_high_uncertainty,attack_rate_high_uncertainty,training_time_sec,model_name,error
+bayesian_logistic,1.0,1.0,0.8035714285714286,1.0,0.8910891089108911,0.043137254901960784,1.0,0.0048042738689769715,600.0,90.0,0.002599833417437589,0.007396348586797035,0.03833333333333333,0.5652173913043478,19.074162244796753,Bayesian Logistic Regression,
+dirichlet_process,,,,,,,,,,,,,,,,Dirichlet Process Mixture,"Chain 0 failed with: Input dimension mismatch: (input[%i].shape[%i] = %lld, input[%i].shape[%i] = %lld)
+Apply node that caused the error: Composite{...}(obs{[[-0.80935 ... 61645322]]}, AdvancedSubtensor1.0, Composite{...}.0, Composite{...}.2, ExpandDims{axes=[0, 1]}.0)
+Toposort index: 39
+Inputs types: [TensorType(float64, shape=(935, 6)), TensorType(float64, shape=(935, 6)), TensorType(float64, shape=(1, None)), TensorType(float64, shape=(1, None)), TensorType(bool, shape=(1, 1))]
+Inputs shapes: [(935, 6), (935, 6), (1, 935), (1, 935), (1, 1)]
+Inputs strides: [(8, 7480), (48, 8), (8, 8), (7480, 8), (1, 1)]
+Inputs values: ['not shown', 'not shown', 'not shown', 'not shown', array([[ True]])]
+Outputs clients: [[Sum{axis=0}(Composite{...}.0)], [AdvancedIncSubtensor1{inplace,inc}(Mul.0, Composite{...}.1, cluster_shared__)], [Sum{axes=None}(sigma > 0)]]
+
+HINT: Re-running with most PyTensor optimizations disabled could provide a back-trace showing when this node was created. This can be done by setting the PyTensor flag 'optimizer=fast_compile'. If that does not work, PyTensor optimizations can be disabled with 'optimizer=None'.
+HINT: Use the PyTensor flag `exception_verbosity=high` for a debug print-out and storage map footprint of this Apply node."
+bayesian_network,,,,,,,,,,,,,,,,Bayesian Network,"matmul: Input operand 1 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)"
