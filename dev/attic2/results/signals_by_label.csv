@@ -1,0 +1,3 @@
+,total_surprisal,ip_failures_1min,ip_failures_1hr,asn_failures_1hr,impossible_travel_score,is_attack_ip,user_failures_1hr
+Legitimate,26.159,0.001,0.06,0.83,0.0,0.099,1.744
+Attack,26.211,0.003,0.066,0.832,0.0,0.097,1.727
