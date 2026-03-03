@@ -1,0 +1,118 @@
+nohup: ignoring input
+2026-03-03 20:34:03,822 [INFO] Loading archive/rba-dataset.csv (legit_sample=1.0%, keep_all_attacks=True)...
+2026-03-03 20:34:17,083 [INFO]   ... 5M rows processed | 36 attacks so far
+2026-03-03 20:34:30,291 [INFO]   ... 10M rows processed | 69 attacks so far
+2026-03-03 20:34:43,329 [INFO]   ... 15M rows processed | 103 attacks so far
+2026-03-03 20:34:56,318 [INFO]   ... 20M rows processed | 134 attacks so far
+2026-03-03 20:35:08,477 [INFO]   ... 25M rows processed | 141 attacks so far
+2026-03-03 20:35:20,856 [INFO]   ... 30M rows processed | 141 attacks so far
+2026-03-03 20:35:24,452 [INFO]   Loaded 312,834 rows | Attacks: 141 (0.05%)
+2026-03-03 20:35:24,453 [INFO]   Original: 31,269,123 legit, 141 attacks
+2026-03-03 20:35:24,453 [WARNING] Attack rate very low (0.0451%) — models may struggle with class imbalance.
+2026-03-03 20:35:24,493 [INFO] Engineering Bayesian surprise features from columns: ['index', 'Login Timestamp', 'User ID', 'Round-Trip Time [ms]', 'IP Address', 'Country', 'Region', 'City', 'ASN', 'User Agent String', 'Browser Name and Version', 'OS Name and Version', 'Device Type', 'Login Successful', 'Is Attack IP', 'Is Account Takeover']
+2026-03-03 20:35:36,592 [INFO]   Created 14 features: ['login_success', 'is_attack_ip', 'device_type', 'rtt_normalized', 'ip_surprise_user', 'country_surprise_user', 'browser_surprise_user', 'os_surprise_user', 'asn_surprise_global', 'browser_surprise_global', 'os_surprise_global', 'region_surprise_global', 'hour_of_day', 'is_weekend']
+2026-03-03 20:35:36,594 [INFO] Starting comparison | target: 'Is Account Takeover'
+2026-03-03 20:35:36,751 [INFO] Split: train=172,058 | val=46,925 | test=93,851
+2026-03-03 20:35:36,751 [INFO] Attack rates: train=0.05% | val=0.04% | test=0.04%
+2026-03-03 20:35:36,751 [INFO] 
+--- Bayesian Logistic Regression ---
+2026-03-03 20:35:36,752 [INFO] Fitting Bayesian Logistic on 172,058 samples (attack rate: 0.0453%)
+2026-03-03 20:35:36,766 [INFO]   Base log-odds: -7.70
+2026-03-03 20:35:36,789 [INFO]   Running ADVI (30,000 iterations)...
+Finished [100%]: Average Loss = 432.08
+2026-03-03 20:41:23,063 [INFO] Finished [100%]: Average Loss = 432.08
+2026-03-03 20:41:23,064 [INFO]   Full-rank ADVI done | ELBO: 420.0
+2026-03-03 20:41:27,362 [INFO]   Top 5 features by |coefficient|:
+2026-03-03 20:41:27,362 [INFO]     browser_surprise_global       : -2.321
+2026-03-03 20:41:27,362 [INFO]     asn_surprise_global           : -2.135
+2026-03-03 20:41:27,362 [INFO]     login_success                 : +2.122
+2026-03-03 20:41:27,362 [INFO]     device_type                   : -1.430
+2026-03-03 20:41:27,362 [INFO]     is_attack_ip                  : +0.952
+2026-03-03 20:41:27,756 [INFO]   Threshold (logit): -6.6065 | target: 5.0%, actual: 5.00%
+2026-03-03 20:41:29,397 [INFO] 
+--- Dirichlet Process Mixture ---
+2026-03-03 20:41:29,404 [INFO] Fitting DPMM on 171,980 legitimate samples (max_clusters=6, concentration=2.0)
+2026-03-03 20:41:29,407 [INFO]   Subsampled to 5,000 rows
+2026-03-03 20:41:29,424 [INFO]   Fitting mean-field ADVI...
+Finished [100%]: Average Loss = -16,562
+2026-03-03 20:42:56,787 [INFO] Finished [100%]: Average Loss = -16,562
+2026-03-03 20:42:56,788 [INFO]   ADVI done | Final ELBO: -21421.1
+2026-03-03 20:42:56,918 [INFO]   Discovered 6 effective clusters (weight > 1%)
+2026-03-03 20:42:56,918 [INFO]     Cluster 0: weight=0.181
+2026-03-03 20:42:56,918 [INFO]     Cluster 1: weight=0.036
+2026-03-03 20:42:56,918 [INFO]     Cluster 2: weight=0.087
+2026-03-03 20:42:56,918 [INFO]     Cluster 3: weight=0.049
+2026-03-03 20:42:56,918 [INFO]     Cluster 4: weight=0.205
+2026-03-03 20:42:56,918 [INFO]     Cluster 5: weight=0.442
+2026-03-03 20:43:00,957 [INFO]   Threshold: 0.0448 | target friction: 5.0%, actual: 5.00%
+2026-03-03 20:43:09,023 [INFO] 
+--- Bayesian Network ---
+2026-03-03 20:43:09,023 [INFO] Fitting Bayesian Network on 172,058 samples...
+2026-03-03 20:43:09,060 [INFO]   Mean-field ADVI | groups: ['novelty', 'geo', 'reputation']
+Finished [100%]: Average Loss = 553.37
+2026-03-03 20:48:14,795 [INFO] Finished [100%]: Average Loss = 553.37
+2026-03-03 20:48:14,795 [INFO]   ADVI done | ELBO: 555.1
+2026-03-03 20:48:21,581 [INFO]     novelty        : 9 features
+2026-03-03 20:48:21,581 [INFO]     geo            : 2 features
+2026-03-03 20:48:21,581 [INFO]     reputation     : 3 features
+2026-03-03 20:48:23,386 [INFO]   Threshold: 0.8617 | friction budget: 5.0%
+2026-03-03 20:48:26,986 [INFO] Results saved to results_account_takeover_0.01_surprise/
+2026-03-03 20:48:39,172 [INFO]   Saved scores + features -> results_account_takeover_0.01_surprise/plot_artefacts.npz
+2026-03-03 20:48:39,177 [INFO]   Saved feature importance -> results_account_takeover_0.01_surprise/feature_importance.csv
+2026-03-03 20:48:39,814 [INFO] Saved: results_account_takeover_0.01_surprise/bayesian_comparison.png
+2026-03-03 20:48:41,917 [INFO] Saved: results_account_takeover_0.01_surprise/bayesian_logistic_posteriors.png
+2026-03-03 20:48:42,243 [INFO] Saved: results_account_takeover_0.01_surprise/dpmm_posteriors.png
+2026-03-03 20:48:43,162 [INFO] Saved: results_account_takeover_0.01_surprise/bayesian_network_posteriors.png
+2026-03-03 20:48:43,162 [INFO] Done. Results in: results_account_takeover_0.01_surprise/
+
+======================================================================
+  BAYESIAN LOGISTIC REGRESSION
+======================================================================
+  pr_auc                             : 0.1482
+  roc_auc                            : 0.9799
+  precision                          : 0.0075
+  recall                             : 0.8333
+  f1                                 : 0.0148
+  friction_rate                      : 0.0495
+  attack_recall                      : 0.8333
+  mean_uncertainty                   : 1.0656
+  uncertainty_attack_vs_legit        : -0.6804
+  frac_high_uncertainty              : 0.1071
+  attack_rate_high_uncertainty       : 0.0000
+======================================================================
+
+
+======================================================================
+  DIRICHLET PROCESS MIXTURE MODEL
+======================================================================
+  pr_auc                             : 0.0004
+  roc_auc                            : 0.2717
+  precision                          : 0.0000
+  recall                             : 0.0000
+  f1                                 : 0.0000
+  friction_rate                      : 0.0506
+  attack_recall                      : 0.0000
+  mean_cluster_fit                   : 0.9904
+  cluster_fit_attack_vs_legit        : -0.0096
+  attack_poor_fit_rate               : 0.0000
+======================================================================
+
+
+======================================================================
+  BAYESIAN NETWORK
+======================================================================
+  pr_auc                             : 0.0841
+  roc_auc                            : 0.9568
+  precision                          : 0.0060
+  recall                             : 0.6667
+  f1                                 : 0.0119
+  friction_rate                      : 0.0495
+  attack_recall                      : 0.6667
+======================================================================
+
+
+                  model_name   pr_auc  roc_auc  precision   recall  friction_rate  attack_recall  training_time_sec
+Bayesian Logistic Regression 0.148213 0.979864   0.007480 0.833333       0.049505       0.833333         352.645084
+            Bayesian Network 0.084056 0.956753   0.005997 0.666667       0.049473       0.666667         317.957851
+   Dirichlet Process Mixture 0.000419 0.271654   0.000000 0.000000       0.050582       0.000000          99.626558
+
