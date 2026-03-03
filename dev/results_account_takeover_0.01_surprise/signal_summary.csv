@@ -1,0 +1,10 @@
+Signal,Band,N,Attack count,Attack rate,% positive,Median
+Threat feed flag,Allow,89182,14,0.02%,7.6%,—
+Threat feed flag,Challenge,4665,26,0.56%,52.7%,—
+Threat feed flag,Block,4,2,50.00%,100.0%,—
+OS surprise (global),Allow,89182,14,0.02%,—,6346.936
+OS surprise (global),Challenge,4665,26,0.56%,—,24942.568
+OS surprise (global),Block,4,2,50.00%,—,41804.051
+Browser surprise (global),Allow,89182,14,0.02%,—,1533.353
+Browser surprise (global),Challenge,4665,26,0.56%,—,1028.750
+Browser surprise (global),Block,4,2,50.00%,—,111.952
