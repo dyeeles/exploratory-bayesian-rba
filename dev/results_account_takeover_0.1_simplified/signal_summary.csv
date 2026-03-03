@@ -1,0 +1,10 @@
+Signal,Band,N,Attack count,Attack rate,% positive,Median
+User Country Novelty,Allow,892066,5,0.00%,—,0.118
+User Country Novelty,Challenge,46047,35,0.08%,—,0.693
+User Country Novelty,Block,4,2,50.00%,—,0.693
+Login Success,Allow,892066,5,0.00%,37.9%,—
+Login Success,Challenge,46047,35,0.08%,83.1%,—
+Login Success,Block,4,2,50.00%,100.0%,—
+IP Threat Flag,Allow,892066,5,0.00%,7.3%,—
+IP Threat Flag,Challenge,46047,35,0.08%,60.2%,—
+IP Threat Flag,Block,4,2,50.00%,100.0%,—
